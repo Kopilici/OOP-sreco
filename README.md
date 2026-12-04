@@ -22,16 +22,15 @@ Projekt je organiziran prema objektno orijentiranim principima, uz odvajanje log
 
 Glavne komponente planirane arhitekture:
 
-- **GameManager** – upravlja aktivnim zaslonom aplikacije i životnim vijekom zaslona.
-- **PlayerSession** – predstavlja trenutačnu sesiju igrača i sadrži njegov novčanik.
+- **Window** – upravlja Raylib prozorom koristeći RAII princip (InitWindow i CloseWindow).
+- **Scene** – zajedničko sučelje zaslona (update, draw) za glavni izbornik i pojedine igre.
+- **Casino** – glavna klasa koja drži novčanik i igre.
 - **Wallet** – upravlja stanjem virtualnih žetona.
-- **IGameScreen** – zajedničko sučelje grafičkih zaslona.
-- **SlotEngine** – zajednička logika svih konfigurabilnih slot igara.
-- **SlotConfig** – definira pravila i karakteristike pojedine slot igre.
-- **BlackjackEngine** – upravlja logikom blackjacka.
-- **RouletteEngine** – upravlja logikom europskog ruleta.
+- **CasinoGame** – apstraktna klasa (zajedničko sučelje) za sve igre u kasinu.
+- **SlotMachine** – logika slotova naslijeđena iz CasinoGame.
+- **Blackjack** – logika blackjacka naslijeđena iz CasinoGame, zajedno s Deck, Hand i Card klasama.
+- **Roulette** – logika europskog ruleta naslijeđena iz CasinoGame.
 
-Grafički zasloni koriste pripadajuće engine klase, dok je logika igara neovisna o Raylibu.
 
 ## Planirane igre
 
