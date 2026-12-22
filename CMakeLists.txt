@@ -13,6 +13,10 @@ FetchContent_Declare(raylib
 FetchContent_MakeAvailable(raylib)
 
 # Sve datoteke iz direktorija src ulaze u program.
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
-add_executable(game ${SOURCES})
+file(GLOB_RECURSE SLOT_SOURCES CONFIGURE_DEPENDS src/slots/*.cpp src/slots/*.h)
+add_executable(slots_cli src/slots/cli_main.cpp ${SLOT_SOURCES})
+
+file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
+list(FILTER GAME_SOURCES EXCLUDE REGEX "src/slots/cli_main\\.cpp$")
+add_executable(game ${GAME_SOURCES})
 target_link_libraries(game raylib)
