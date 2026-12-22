@@ -15,42 +15,42 @@ Oznaku stavke (B01, B02, …) pišemo na početku commit poruke, npr. `B01: iscr
 ## B01 — Kostur: prozor i izbornik s gumbima
 - **Prioritet:** 1
 - **Procjena:** S
-- **Status:** u izradi
+- **Status:** Gotovo
 - **Kako demonstrirati:** Pokrenuti igru (CMake build na Linuxu i Windowsu). Otvara se prozor s naslovom „Casino” i tri nacrtana gumba: Slotovi, Blackjack, Rulet. Prozor se zatvara tipkom Esc ili klikom na X bez pada programa.
 - **Bilješke:** Počinjemo od predloška za Raylib. Prozor je u klasi `Window` koja u konstruktoru radi `InitWindow`, a u destruktoru `CloseWindow` (RAII).
 
-## B02 — Novčanik (Wallet) i prikaz stanja
+## B02 — Wallet
 - **Prioritet:** 1
 - **Procjena:** S
-- **Status:** nije počelo
-- **Kako demonstrirati:** Pri pokretanju u kutu prozora piše „Žetoni: 1000”. Pritiskom na probne tipke (privremeno, samo za demo) stanje se smanji i poveća, a pokušaj skidanja više žetona nego što ih ima ne mijenja stanje.
+- **Status:** gotovo
+- **Kako demonstrirati:** Pri pokretanju u kutu prozora piše „zetoni: 1000”. U slotovima vrtnja skida ulog, a dobitak se dodaje na stanje. Kad nema dovoljno žetona, ispiše se „Nedovoljan iznos” i stanje se ne mijenja.
 - **Bilješke:** `Wallet` je čista logika (bez Raylib-a): `balance()`, `canAfford(n)`, `withdraw(n)`, `deposit(n)`. Pri nedovoljnom stanju `withdraw` baca iznimku.
 
 ## B03 — Scene sustav i navigacija izbornik ↔ igra
 - **Prioritet:** 1
 - **Procjena:** M
-- **Status:** nije počelo
+- **Status:** u izradi
 - **Kako demonstrirati:** Klik na gumb u izborniku otvara prazan zaslon odabrane igre s naslovom igre. Tipka Esc vraća u izbornik. Stanje žetona ostaje isto pri prelasku između zaslona.
 - **Bilješke:** Apstraktna klasa `Scene` (`update`, `draw`), a izbornik i svaka igra imaju svoju scenu. Aplikacija drži trenutnu scenu u `std::unique_ptr<Scene>`.
 
 ## B04 — Sučelje CasinoGame, klasa Casino i odabir uloga
 - **Prioritet:** 1
 - **Procjena:** M
-- **Status:** nije počelo
+- **Status:** u izradi
 - **Kako demonstrirati:** U zaslonu igre gumbi + i − mijenjaju ulog (npr. korak 10), a ulog se ne može spustiti ispod 10 ni popeti iznad trenutnog stanja žetona. Pri pokretanju runde ulog se skine s novčanika.
 - **Bilješke:** `CasinoGame` je apstraktna klasa s čisto virtualnim metodama (npr. `start(bet)`, `isFinished()`, `payout()`). `Casino` je vlasnik novčanika i igara (`std::vector<std::unique_ptr<CasinoGame>>`), a svaka igra ima vezu na zajednički `Wallet` prema UML dijagramu.
 
 ## B05 — Slotovi: logika
 - **Prioritet:** 1
 - **Procjena:** M
-- **Status:** nije počelo
-- **Kako demonstrirati:** Mali testni program (ili ispis u konzolu) pozove `SlotMachine::spin()` 20 puta i ispiše tri simbola i isplatu. Tri ista simbola isplaćuju ulog puta množitelj iz tablice, dvije trešnje isplaćuju 2× ulog, inače je isplata 0. Zbroj stanja žetona nakon svake runde je točan.
-- **Bilješke:** `SlotMachine` nasljeđuje `CasinoGame`. Pet simbola (trešnja, limun, zvono, zvijezda, sedmica). Slučajni brojevi iz `std::mt19937`. Logika ne smije uključivati Raylib.
+- **Status:** gotovo
+- **Kako demonstrirati:** Program `slots_cli` pozove `SlotMachine::spin()` 20 puta i ispiše mrežu 3x3 i isplatu. Tri ista simbola na jednoj od 5 linija isplaćuju ulog puta množitelj iz tablice. Tri ili više scattera isplaćuju 2× ulog i daju 5 besplatnih vrtnji.
+- **Bilješke:** Pet simbola (trešnja, limun, zvono, sedmica, scatter). Slučajni brojevi iz `std::mt19937`. Logika ne uključuje Raylib. Nasljeđivanje klase `CasinoGame` dolazi uz B04.
 
 ## B06 — Slotovi: prikaz i vrtnja
 - **Prioritet:** 1
 - **Procjena:** M
-- **Status:** nije počelo
+- **Status:** u izradi
 - **Kako demonstrirati:** U zaslonu slotova klik na „Zavrti” (ili razmaknica) pokreće animaciju tri koluta koja se redom zaustavljaju. Na kraju se vidi rezultat, poruka „Dobitak: X” ili „Nema dobitka” i novo stanje žetona. **Nakon ove stavke igra je igriva.**
 - **Bilješke:** Simboli su u početku obojeni krugovi ili tekst; prave slike dolaze u B15.
 

@@ -1,70 +1,75 @@
-#include <iostream>
 #include <raylib.h>
 #include <string>
 #include <vector>
-#include <algorithm>
 #include "ui/window.h"
+#include "ui/button.h"
+#include "ui/slots_screen.h"
 #include "casino/wallet.h"
 
+// AI-AST: Claude (Screen i prelazak izmedu zaslona)
 
-
-
-struct Button{
-    Rectangle rect;
-    std::string label;
-};
-
-
+enum class Screen { 
+    Menu, Slots
+ };
 
 int main(){
 
     Window window(800,600,"Casino");
     Wallet wallet;
-
-
+    SlotsScreen slotsScreen(wallet);   
+    Screen screen = Screen::Menu;
 
     std::vector<Button> btns = {
         {{300,200,200,60},"Slotovi"},
         {{300,290,200,60},"Blackjack"},
-        {{300,380,200,60},"Rutle"},
+        {{300,380,200,60},"Rulet"},
     };
 
     std::string message = "Izaberi igru";
 
     while(!window.shouldClose()){
 
-        Vector2 mouse = GetMousePosition();
-
-
-        for(const auto& b:btns){
-            if(CheckCollisionPointRec(mouse,b.rect) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-                message = "kliknuo si: " + b.label;
+        //AI-AST: CLAUDE
+        if(screen == Screen::Menu){
+            for(const auto& b:btns){
+                if(b.clicked()){
+                    if(b.label == "Slotovi"){
+                        screen = Screen::Slots;
+                        SetExitKey(KEY_NULL);     // u igri Esc ne gasi prozor
+                    }else{
+                        message = b.label + ": uskoro";
+                    }
+                }
             }
-
+        }else{
+            slotsScreen.update();
+            if(IsKeyPressed(KEY_ESCAPE)){
+                screen = Screen::Menu;
+                SetExitKey(KEY_ESCAPE);          
+            }
         }
 
+     
+        BeginDrawing();
+        ClearBackground(DARKGREEN);
+   
 
-            BeginDrawing();
-            ClearBackground(DARKGREEN);
+        if(screen == Screen::Menu){
             DrawText("CASINO",300,80,50,GOLD);
             const std::string balanceText = "zetoni: " + std::to_string(wallet.balance());
             DrawText(balanceText.c_str(),20,20,24,WHITE);
 
             for(const auto& b:btns){
-                bool hover = CheckCollisionPointRec(mouse,b.rect);
-                DrawRectangleRec(b.rect,hover ? GOLD:LIGHTGRAY);
-                DrawText(b.label.c_str(), (int)b.rect.x + 20, (int)b.rect.y + 18, 24, BLACK);
+                b.draw();
             }
 
             DrawText(message.c_str(), 300, 500, 24, WHITE);
-            EndDrawing();
+        }else{
+            slotsScreen.draw();
+        }
 
-
-
+        EndDrawing();
     }
-
-
-    
 
     return 0;
 }

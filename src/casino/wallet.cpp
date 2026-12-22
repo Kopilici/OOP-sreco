@@ -13,17 +13,17 @@ bool Wallet::canAfford(int amount) const {
 
 void Wallet::withdraw(int amount) {
     if (amount <= 0) {
-        throw std::invalid_argument("Withdrawal amount must be positive");
+        throw std::invalid_argument("Mora biti pozitivan iznos");
     }
     if (!canAfford(amount)) {
-        throw std::runtime_error("Insufficient balance");
+        throw std::runtime_error("Nedovoljan iznos");
     }
     balance_ -= amount;
 }
 
 void Wallet::deposit(int amount) {
     if (amount <= 0) {
-        throw std::invalid_argument("Deposit amount must be positive");
+        throw std::invalid_argument("Depozit mora biti pozitivan");
     }
     balance_ += amount;
 }

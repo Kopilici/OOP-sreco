@@ -90,7 +90,7 @@ cmake --build build
 Pokretanje izvršne datoteke:
 
 ```powershell
-.\build\game.exe
+.\build\Debug\game.exe
 ```
 
 ### Linux
@@ -129,10 +129,9 @@ Pokretanje:
 | Tipka / miš | Akcija |
 |---|---|
 | Klik mišem | Odabir stavki glavnog izbornika i interakcija s gumbima |
-| Esc | Zatvaranje aplikacije iz početnog kostura; povratak u izbornik u odgovarajućim zaslonima prema implementaciji |
-| Razmaknica | Pokretanje vrtnje slotova (planirano) |
-| + / − | Promjena iznosa uloga (planirano) |
-| M | Uključivanje i isključivanje zvuka (planirano) |
+| Esc | U slotovima povratak u izbornik, u izborniku zatvaranje igre |
+| Razmaknica | Pokretanje vrtnje slotova |
+| Gumbi + / − | Promjena uloga (klik mišem) |
 
 Kontrole pojedinih igara bit će proširene i ažurirane tijekom implementacije.
 

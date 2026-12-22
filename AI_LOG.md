@@ -5,15 +5,18 @@
 ## Alati
 
 - ChatGPT Go (OpenAI) 
+- Claude (Anthropic), Claude Code
 
 ## Za koje dijelove projekta
 
-- / (4.12.26.)
+- - `SlotsScreen` (AI-AST), `Button(AI-AST)`, prelazak zaslona u `main.cpp`: AI-AST, Claude
+- UML dijagram `docs/uml_diagram_02.png`: Claude
 
 ## Ostalo
 
 1] preliminarne razrade ideja, postavljanje okvira projekta
 2] pomoć u pisanju i uređivanju dokumentacije, uključujući README.md i BACKLOG.md
+3] Claude, 22.12.2026.: pomoc pri pisanju koda za B03, B04 i B06 (`src/ui/button.h`, `src/ui/slots_screen.h/.cpp`, prelazak zaslona u `src/main.cpp`), u kodu označeno s `// AI-AST: Claude`
 
 ## Napomena
 - Dokument opisuje trenutno stanje i podložan je promjenama.
