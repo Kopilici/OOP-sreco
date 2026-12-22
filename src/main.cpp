@@ -4,6 +4,7 @@
 #include <vector>
 #include <algorithm>
 #include "ui/window.h"
+#include "casino/wallet.h"
 
 
 
@@ -18,6 +19,7 @@ struct Button{
 int main(){
 
     Window window(800,600,"Casino");
+    Wallet wallet;
 
 
 
@@ -45,7 +47,8 @@ int main(){
             BeginDrawing();
             ClearBackground(DARKGREEN);
             DrawText("CASINO",300,80,50,GOLD);
-            DrawText("zetoni: 1000",20,20,24,WHITE);
+            const std::string balanceText = "zetoni: " + std::to_string(wallet.balance());
+            DrawText(balanceText.c_str(),20,20,24,WHITE);
 
             for(const auto& b:btns){
                 bool hover = CheckCollisionPointRec(mouse,b.rect);
